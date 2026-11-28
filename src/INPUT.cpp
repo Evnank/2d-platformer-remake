@@ -8,7 +8,7 @@ void INPUT::read(sf::RenderWindow& window,SETTINGS& settings){
 		Mouse1_release=false; Mouse2_release=false;
 		mouse_wheel_movement=0;
 		SPACE=false;
-		ESCAPE=false; LSHIFT=false; TAB=false; ENTER=false; PageUp=false; DELETE=false;
+		ESCAPE=false; LSHIFT=false; TAB=false; ENTER=false; PageUp=false; DELETE=false; LALT=false;
 		F=false; R=false; M=false; Z=false;Y=false;
 		F1=false; F2=false; F9=false; F11=false;
 		player1_left=false; player1_right=false; player1_jump=false;
@@ -33,6 +33,7 @@ void INPUT::read(sf::RenderWindow& window,SETTINGS& settings){
 				if (key->code == sf::Keyboard::Key::Enter){ENTER=true;}
 				if (key->code == sf::Keyboard::Key::PageUp){PageUp=true;}
 				if (key->code == sf::Keyboard::Key::Delete){DELETE=true;}
+				if (key->code == sf::Keyboard::Key::LAlt){LALT=true;}
 
 				if (key->code == sf::Keyboard::Key::M){M=true;}
 				if (key->code == sf::Keyboard::Key::F){F=true;}

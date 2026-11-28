@@ -27,7 +27,7 @@ void UI_BUTTON::SETUP(sf::Vector2f setup_position, sf::Vector2f setup_size, BUTT
 		binc=(end_color.b-start_color.b)/100.f;
 		if (type==BUTTON_TYPE::SETTINGS_EDITOR_TOGGLE || type==BUTTON_TYPE::EDITOR_ENTITY_TOGGLE||
 		type==BUTTON_TYPE::EDITOR_SPECIAL_MOVEMENT_ON_BUTTON || type==BUTTON_TYPE::EDITOR_SPECIAL_PAUSE_BUTTON ||
-		type==BUTTON_TYPE::EDITOR_IS_LOOPING_TOGGLE){
+		type==BUTTON_TYPE::EDITOR_IS_LOOPING_TOGGLE || type==BUTTON_TYPE::EDITOR_IMMORTALITY_BUTTON || type==BUTTON_TYPE::EDITOR_FLIGHT_BUTTON){
 			is_bool_button=true;
 		}
 
@@ -445,6 +445,24 @@ void UI_BUTTON::SETUP(sf::Vector2f setup_position, sf::Vector2f setup_size, BUTT
 						is_toggled=!is_toggled;
 					}
 					editor.editor_game_pause=is_toggled;
+					if (is_toggled){conversion_procentile=100;}
+					break;
+
+				case BUTTON_TYPE::EDITOR_IMMORTALITY_BUTTON:
+					is_toggled=editor.editor_immortaliy;
+					if (IS_PRESSED(input,view_move_y)){
+						is_toggled=!is_toggled;
+					}
+					editor.editor_immortaliy=is_toggled;
+					if (is_toggled){conversion_procentile=100;}
+					break;
+
+				case BUTTON_TYPE::EDITOR_FLIGHT_BUTTON:
+					is_toggled=editor.editor_flight;
+					if (IS_PRESSED(input,view_move_y)){
+						is_toggled=!is_toggled;
+					}
+					editor.editor_flight=is_toggled;
 					if (is_toggled){conversion_procentile=100;}
 					break;
 

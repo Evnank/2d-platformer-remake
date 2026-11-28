@@ -93,12 +93,20 @@ void GAME::RUN(){
 
 	void GAME::STEP_TICK(){
 		UPDATE_INDEXES_PRESSED();
+		
 		for (auto& cur_player:players){
-			cur_player.UPDATE(input,game_chunks,entities);
+			cur_player.UPDATE(input,game_chunks,entities,editor.editor_flight,settings);
 		}
 		UPDATE_ENTETIES();
 		for (auto& cur_player:players){
-			if (cur_player.died){cur_player.SETUP(cur_player.index);}
+			if (cur_player.died){
+				if (!editor.editor_immortaliy){
+					cur_player.SETUP(cur_player.index);
+				} else {
+					cur_player.died=false;
+				}
+				
+			}
 		}
 		if (!editor.editor_special_movement){
 			camera.UPDATE(players);

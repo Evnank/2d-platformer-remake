@@ -49,16 +49,26 @@ void PLAYER::SETUP(int ind){
 		
 	}
 
-	void PLAYER::UPDATE(INPUT& input,std::unordered_map<std::pair<int,int>,GAME_CHUNK,PairHash>& game_chunks,std::vector<ENTITY>& entities){
-		UPDATE_VELOCITY(input);
-		
+	void PLAYER::UPDATE(INPUT& input,std::unordered_map<std::pair<int,int>,GAME_CHUNK,PairHash>& game_chunks,std::vector<ENTITY>& entities,bool flight,SETTINGS& settings){
+		UPDATE_VELOCITY(input,flight);
 		MOVE(game_chunks,entities);
+		UPDATE_TELEPORTATION(input,settings);
 	}
 
-	void PLAYER::UPDATE_VELOCITY(INPUT& input){
-		VELOCITY_SIDE(input);
-		GRAVITY(input);
-		JUMP(input);
+	void PLAYER::UPDATE_TELEPORTATION(INPUT& input,SETTINGS& settings){
+		if (!settings.EDITOR_ON_BUTTON){return;}
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LAlt)){
+			if (index==0 && input.Mouse1_release || index==1 && input.Mouse2_release){
+				coords=input.mouse_true_coords-sf::Vector2f{16.f,24.f};
+			}
+		}
+	}
+
+	void PLAYER::UPDATE_VELOCITY(INPUT& input,bool flight_mode){
+		VELOCITY_SIDE(input,flight_mode);
+		GRAVITY(input,flight_mode);
+		JUMP(input,flight_mode);
+		
 	}
 
 	void PLAYER::MOVE(std::unordered_map<std::pair<int,int>,GAME_CHUNK,PairHash>& game_chunks,std::vector<ENTITY>& entities){
@@ -103,17 +113,15 @@ void PLAYER::SETUP(int ind){
 							}
 								velocity.x=0;
 							break;
+
 						case BLOCK_TYPE::WATER:
-						if (index==1){died=true;}
-						if (index==0){
 							is_in_water_or_lava=true;
-						}
+							if (index==1){died=true;}
 							break;
+
 						case BLOCK_TYPE::LAVA:
-						if (index==0){died=true;}
-						if (index==1){
 							is_in_water_or_lava=true;
-						}
+							if (index==0){died=true;}
 							break;
 
 						case BLOCK_TYPE::BOOSTER:
@@ -166,18 +174,15 @@ void PLAYER::SETUP(int ind){
 								velocity.y=0;
 								
 							break;
+
 						case BLOCK_TYPE::WATER:
-						if (is_standing){break;}
-						if (index==1){died=true;}
-						if (index==0){
 							is_in_water_or_lava=true;
-						}
+							if (index==1){died=true;}
 							break;
+
 						case BLOCK_TYPE::LAVA:
-						if (index==0){died=true;}
-						if (index==1){
 							is_in_water_or_lava=true;
-						}
+							if (index==0){died=true;}
 							break;
 						
 						
@@ -218,17 +223,15 @@ void PLAYER::SETUP(int ind){
 							}
 								velocity.x=cur_entity.cur_speed.x;
 							break;
+
 						case BLOCK_TYPE::WATER:
-						if (index==1){died=true;}
-						if (index==0){
 							is_in_water_or_lava=true;
-						}
+							if (index==1){died=true;}
 							break;
+
 						case BLOCK_TYPE::LAVA:
-						if (index==0){died=true;}
-						if (index==1){
 							is_in_water_or_lava=true;
-						}
+							if (index==0){died=true;}
 							break;
 
 						case BLOCK_TYPE::BOOSTER:
@@ -269,16 +272,14 @@ void PLAYER::SETUP(int ind){
 							break;
 						case BLOCK_TYPE::WATER:
 						if (is_standing){break;}
-						if (index==1){died=true;}
-						if (index==0){
 							is_in_water_or_lava=true;
-						}
+							if (index==1){died=true;}
 							break;
+
 						case BLOCK_TYPE::LAVA:
-						if (index==0){died=true;}
-						if (index==1){
+							if (is_standing){break;}
 							is_in_water_or_lava=true;
-						}
+							if (index==0){died=true;}
 							break;
 						
 						case BLOCK_TYPE::BOOSTER:
@@ -350,7 +351,7 @@ void PLAYER::SETUP(int ind){
 	}
 
 
-	void PLAYER::VELOCITY_SIDE(INPUT& input){
+	void PLAYER::VELOCITY_SIDE(INPUT& input,bool flight_mode){
 		bool cur_move_left=false;
 		bool cur_move_right=false;
 		if (index==0){
@@ -359,6 +360,21 @@ void PLAYER::SETUP(int ind){
 			cur_move_left=input.player2_left;cur_move_right=input.player2_right;
 		}
 	//moving
+		if (flight_mode){
+			if (cur_move_left){
+				if (velocity.x>-CONSTANTS_GLOBAL.player_max_side_speed_in_cheat_flight){
+					velocity.x-=CONSTANTS_GLOBAL.player_acceleration_in_cheat_flight;
+				}
+			} else if(cur_move_right){
+				if (velocity.x<CONSTANTS_GLOBAL.player_max_side_speed_in_cheat_flight){
+					velocity.x+=CONSTANTS_GLOBAL.player_acceleration_in_cheat_flight;
+				}
+			} else {
+				velocity.x*=(1-CONSTANTS_GLOBAL.player_speed_loss_in_cheat_flight);
+				if (abs(velocity.x)<0.1){velocity.x=0;}
+			}
+			return;
+		}
 		if (is_in_water_or_lava){
 			if (cur_move_left){
 				if (velocity.x>-CONSTANTS_GLOBAL.player_max_side_speed_in_water){
@@ -389,9 +405,19 @@ void PLAYER::SETUP(int ind){
 		
 	}
 
-	void PLAYER::GRAVITY(INPUT& input){
-		if (is_in_water_or_lava){
+	void PLAYER::GRAVITY(INPUT& input,bool flight_mode){
+		if (flight_mode){
+			velocity.y*=0.9;
+			if (velocity.y>CONSTANTS_GLOBAL.player_max_vertical_speed_in_cheat_flight){
+				velocity.y=CONSTANTS_GLOBAL.player_max_vertical_speed_in_cheat_flight;
+			}
+			if (velocity.y<-CONSTANTS_GLOBAL.player_max_vertical_speed_in_cheat_flight){
+				velocity.y=-CONSTANTS_GLOBAL.player_max_vertical_speed_in_cheat_flight;
+			}
+			return;
+		}
 
+		if (is_in_water_or_lava){
 			velocity.y*=0.98;
 			if (velocity.y>CONSTANTS_GLOBAL.player_max_vertical_speed_in_water){
 				velocity.y=CONSTANTS_GLOBAL.player_max_vertical_speed_in_water;
@@ -399,19 +425,15 @@ void PLAYER::SETUP(int ind){
 			if (velocity.y<-CONSTANTS_GLOBAL.player_max_vertical_speed_in_water){
 				velocity.y=-CONSTANTS_GLOBAL.player_max_vertical_speed_in_water;
 			}
-
 		} else {
-
 			velocity.y+=CONSTANTS_GLOBAL.player_gravity_power;
 			if (velocity.y>CONSTANTS_GLOBAL.player_max_vertical_speed){
 				velocity.y=CONSTANTS_GLOBAL.player_max_vertical_speed;
 			}
-
 		}
-		
 	}
 
-	void PLAYER::JUMP(INPUT& input){
+	void PLAYER::JUMP(INPUT& input,bool flight_mode){
 		bool jump_input=false;
 		bool crouch_input=false;
 		if (index==0){
@@ -421,12 +443,28 @@ void PLAYER::SETUP(int ind){
 			jump_input=input.player2_jump;
 			crouch_input=input.player2_down;
 		}
+		if (flight_mode){
+			if (jump_input && !crouch_input){
+				velocity.y-=CONSTANTS_GLOBAL.player_jump_power_in_cheat_flight;
+				if (velocity.y<-CONSTANTS_GLOBAL.player_max_vertical_speed_in_cheat_flight){
+					velocity.y=-CONSTANTS_GLOBAL.player_max_vertical_speed_in_cheat_flight;
+				}
+			}
+			if (crouch_input && !jump_input){
+				velocity.y+=CONSTANTS_GLOBAL.player_jump_power_in_cheat_flight;
+				if (velocity.y>CONSTANTS_GLOBAL.player_max_vertical_speed_in_cheat_flight){
+					velocity.y=CONSTANTS_GLOBAL.player_max_vertical_speed_in_cheat_flight;
+				}
+			}
+			return;
+		}
 		if (is_standing && jump_input){
 			velocity.y=-CONSTANTS_GLOBAL.player_jump_power;
 			if (velocity.y<-CONSTANTS_GLOBAL.player_max_vertical_speed){
 				velocity.y=CONSTANTS_GLOBAL.player_max_vertical_speed;
 			}
 		}
+
 		if (is_in_water_or_lava){
 			if (jump_input && !crouch_input){
 				velocity.y-=CONSTANTS_GLOBAL.player_jump_power_in_water;

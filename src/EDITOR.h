@@ -15,6 +15,8 @@ struct EDITOR{
 	sf::Color editor_mouse_cursor_color;
     bool editor_special_movement=false;
 	bool editor_game_pause=false;
+	bool editor_immortaliy=false;
+	bool editor_flight=false;
 	sf::Vector2f editor_stored_mouse_true_coords;
 	sf::Vector2f editor_stored_camera_true_coords;
 

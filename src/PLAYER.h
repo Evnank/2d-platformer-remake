@@ -26,11 +26,13 @@ struct PLAYER{
 
 //generalized functions
 
-	void UPDATE(INPUT& input,std::unordered_map<std::pair<int,int>,GAME_CHUNK,PairHash>& game_chunks,std::vector<ENTITY>& entities);
+	void UPDATE(INPUT& input,std::unordered_map<std::pair<int,int>,GAME_CHUNK,PairHash>& game_chunks,std::vector<ENTITY>& entities,bool flight,SETTINGS& settings);
 
-	void UPDATE_VELOCITY(INPUT& input);
+	void UPDATE_VELOCITY(INPUT& input,bool flight);
 
 	void MOVE(std::unordered_map<std::pair<int,int>,GAME_CHUNK,PairHash>& game_chunks,std::vector<ENTITY>& entities);
+
+	void UPDATE_TELEPORTATION(INPUT& input,SETTINGS& settings);
 
 //collision
 
@@ -48,10 +50,10 @@ struct PLAYER{
 
 //velocity
 
-	void VELOCITY_SIDE(INPUT& input);
+	void VELOCITY_SIDE(INPUT& input,bool flight_mode);
 
-	void GRAVITY(INPUT& input);
+	void GRAVITY(INPUT& input,bool flight_mode);
 
-	void JUMP(INPUT& input);
+	void JUMP(INPUT& input,bool flight_mode);
 
 };

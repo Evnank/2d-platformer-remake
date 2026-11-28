@@ -15,7 +15,7 @@ struct INPUT{
 
 	bool F,R,M,Z,Y;
 
-	bool ESCAPE,LSHIFT,TAB,ENTER,PageUp,DELETE;
+	bool ESCAPE,LSHIFT,TAB,ENTER,PageUp,DELETE,LALT;
 
 	bool W,A,S,D;
 

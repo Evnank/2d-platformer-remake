@@ -42,13 +42,15 @@ void USER_INTERFACE::SETUP(){
 
 		CREATE_BUTTON({20,520},{350,100},BUTTON_TYPE::EDITOR_BLOCK_SHOW,"",sf::Color(255,255,255),sf::Color(255,255,255),50,true);
 
-		CREATE_BUTTON({20,620},{250,100},BUTTON_TYPE::EDITOR_SPECIAL_MOVEMENT_ON_BUTTON,"free move ",sf::Color(253,132,0),sf::Color(0,253,0),30,true);
+		CREATE_BUTTON({20,6020},{350,100},BUTTON_TYPE::EDITOR_SELECTED_ENTITY_NUMBER,"",sf::Color(255,255,255),sf::Color(255,255,255),50,true);
 
-		CREATE_BUTTON({20,720},{250,100},BUTTON_TYPE::EDITOR_SPECIAL_PAUSE_BUTTON,"paused ",sf::Color(253,132,0),sf::Color(0,253,0),30,true);
+		CREATE_BUTTON({20,720},{250,100},BUTTON_TYPE::EDITOR_SPECIAL_MOVEMENT_ON_BUTTON,"free move ",sf::Color(253,132,0),sf::Color(0,253,0),30,true);
 
-		CREATE_BUTTON({20,820},{350,100},BUTTON_TYPE::EDITOR_SELECTED_ENTITY_NUMBER,"",sf::Color(255,255,255),sf::Color(255,255,255),50,true);
+		CREATE_BUTTON({20,820},{250,100},BUTTON_TYPE::EDITOR_SPECIAL_PAUSE_BUTTON,"paused ",sf::Color(253,132,0),sf::Color(0,253,0),30,true);
 
+		CREATE_BUTTON({20,920},{250,100},BUTTON_TYPE::EDITOR_IMMORTALITY_BUTTON,"immortality ",sf::Color(253,132,0),sf::Color(0,253,0),30,true);
 
+		CREATE_BUTTON({20,1020},{250,100},BUTTON_TYPE::EDITOR_FLIGHT_BUTTON,"flight ",sf::Color(253,132,0),sf::Color(0,253,0),30,true);
 
 
 		CREATE_BUTTON({1700,920},{0,100},BUTTON_TYPE::EDITOR_SAVE_INDICATOR,"",sf::Color(255,255,255),sf::Color(255,255,255),50,true);
@@ -382,6 +384,14 @@ void USER_INTERFACE::SETUP(){
 					!editor.editor_block_selecting){return true;}
 				break;
 			case BUTTON_TYPE::EDITOR_SPECIAL_PAUSE_BUTTON:
+				if (state==GAME_STATE::PLAYING && editor.editor_open && settings.EDITOR_ON_BUTTON && 
+					!editor.editor_block_selecting){return true;}
+				break;
+			case BUTTON_TYPE::EDITOR_IMMORTALITY_BUTTON:
+				if (state==GAME_STATE::PLAYING && editor.editor_open && settings.EDITOR_ON_BUTTON && 
+					!editor.editor_block_selecting){return true;}
+				break;
+			case BUTTON_TYPE::EDITOR_FLIGHT_BUTTON:
 				if (state==GAME_STATE::PLAYING && editor.editor_open && settings.EDITOR_ON_BUTTON && 
 					!editor.editor_block_selecting){return true;}
 				break;
