@@ -15,6 +15,11 @@ void ENTITY::UPDATE_IS_ENTITY_ALLOWED_TO_MOVE(std::unordered_map<int,bool>& inde
 		} else {
 			cur_speed={0.f,0.f};
 		}
+		if (was_entity_allowed_to_move_in_previous_tick!=is_entity_allowed_to_move && !IS_LOOPING){
+			SWITCH_TARGETS();
+			actual_speed=(coords[current_target]-current_coordinates).normalized();
+		}
+		was_entity_allowed_to_move_in_previous_tick=is_entity_allowed_to_move;
 	}
 
 void ENTITY::UPDATE_TARGETS(){

@@ -11,6 +11,7 @@ struct ENTITY{
 	bool touched_player1_bottom=false;
 	bool touched_player2_bottom=false;
 	bool is_entity_allowed_to_move=false;
+	bool was_entity_allowed_to_move_in_previous_tick=false;
 	int current_target=0;
 	sf::Vector2f cur_speed{0.f,0.f};
 	sf::Vector2f actual_speed{0.f,0.f};
